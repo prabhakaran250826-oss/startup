@@ -1,4 +1,5 @@
 const TOKEN_KEY = 's2e_token';
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (t) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY));
@@ -12,7 +13,7 @@ async function request(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const res = await fetch(`/api${path}`, { ...options, headers });
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   const text = await res.text();
   let data = {};
   try {
@@ -22,7 +23,7 @@ async function request(path, options = {}) {
   }
   if (!res.ok) {
     if (res.status >= 500 && !data.error) {
-      throw new Error('Cannot reach the LEARN TO EARN backend server (port 5000). Please start the backend with "npm run dev".');
+      throw new Error('Cannot reach the LEARN TO EARN backend server. Ensure the backend is running and database env vars are configured.');
     }
     throw new Error(data.error || `Request failed (${res.status})`);
   }

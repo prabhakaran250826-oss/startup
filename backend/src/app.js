@@ -20,11 +20,19 @@ import { errorHandler, notFound } from './middleware/error.js';
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: env.clientUrl, credentials: true }));
+app.use(cors({ origin: env.clientUrl === '*' ? true : env.clientUrl, credentials: true }));
 app.use(express.json({ limit: '10mb' }));
 app.use('/api', rateLimit({ windowMs: 60_000, limit: 300 }));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, platform: 'LEARN TO EARN' }));
+app.use('/api', (req, res, next) => {
+  if (env.isVercel && (!process.env.DB_HOST || process.env.DB_HOST === 'localhost')) {
+    return res.status(503).json({
+      error: 'Database is not configured for Vercel hosting. Add cloud MySQL env vars (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, DB_SSL=true, JWT_SECRET) in Vercel Project Settings.',
+    });
+  }
+  next();
+});
 app.use('/api/auth', authRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/practical', practicalRoutes);
