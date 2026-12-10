@@ -1,15 +1,15 @@
 import fs from 'fs';
 import path from 'path';
 import mysql from 'mysql2/promise';
-import 'dotenv/config';
+import { env } from '../src/config/env.js';
 
-const dbName = process.env.DB_NAME || 'skill2earn';
 const conn = await mysql.createConnection({
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD || '',
-  database: dbName,
+  host: env.db.host,
+  port: env.db.port,
+  user: env.db.user,
+  password: env.db.password,
+  database: env.db.database,
+  ...(env.db.ssl ? { ssl: env.db.ssl } : {}),
   multipleStatements: true,
 });
 
