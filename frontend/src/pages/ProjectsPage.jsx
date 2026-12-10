@@ -289,7 +289,7 @@ export default function ProjectsPage() {
           <form onSubmit={submitApply} className="s2e-card rounded-3xl max-w-lg w-full p-6 space-y-4">
             <h2 className="text-lg font-extrabold text-white">Apply: {applyModal.title}</h2>
             <div className="p-3 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-xs text-cyan-200">
-              <strong>Revenue Share:</strong> Gross Budget ₹{applyModal.budget} → You receive <strong>90% (₹{applyModal.student_share})</strong>, SKILL2EARN fee is 10% (₹{applyModal.platform_fee}).
+              <strong>Revenue Share:</strong> Gross Budget ₹{applyModal.budget} → You receive <strong>90% (₹{applyModal.student_share})</strong>, LEARN TO EARN fee is 10% (₹{applyModal.platform_fee}).
             </div>
             <textarea required rows={4} placeholder="Write a short proposal..." value={proposal} onChange={(e) => setProposal(e.target.value)} className="w-full p-3 rounded-xl s2e-input text-sm" />
             <input required type="number" min="1" max="60" placeholder="Estimated days" value={days} onChange={(e) => setDays(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl s2e-input text-sm" />

@@ -38,7 +38,7 @@ export default function PortfolioPage() {
       {!user && (
         <header className="bg-[#070B19]/90 border-b border-slate-800 px-6 h-16 flex items-center justify-between">
           <Link to="/"><BrandLogo light /></Link>
-          <Link to="/register" className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-bold">Join SKILL2EARN</Link>
+          <Link to="/register" className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-bold">Join LEARN TO EARN</Link>
         </header>
       )}
 

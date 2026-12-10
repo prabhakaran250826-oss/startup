@@ -13,8 +13,17 @@ async function request(path, options = {}) {
   };
 
   const res = await fetch(`/api${path}`, { ...options, headers });
-  const data = await res.json().catch(() => ({}));
+  const text = await res.text();
+  let data = {};
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    data = {};
+  }
   if (!res.ok) {
+    if (res.status >= 500 && !data.error) {
+      throw new Error('Cannot reach the LEARN TO EARN backend server (port 5000). Please start the backend with "npm run dev".');
+    }
     throw new Error(data.error || `Request failed (${res.status})`);
   }
   return data;

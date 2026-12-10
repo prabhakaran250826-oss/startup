@@ -73,7 +73,7 @@ export default function RegisterPage() {
           </Link>
         </div>
 
-        <h1 className="text-2xl font-extrabold text-white">Create your SKILL2EARN account</h1>
+        <h1 className="text-2xl font-extrabold text-white">Create your LEARN TO EARN account</h1>
         <p className="text-xs text-slate-400 mt-1">Choose your account type to get started.</p>
 
         <div className="grid grid-cols-3 gap-3 mt-5">

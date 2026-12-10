@@ -1,4 +1,4 @@
-# SKILL2EARN
+# LEARN TO EARN
 
 **Tagline:** *Learn Skills. Build Proof. Earn Opportunities.*
 
@@ -13,7 +13,7 @@ A full-stack EdTech, Freelancing, and Paid Internship platform connecting colleg
 ## Local Setup (Windows / VS Code)
 
 1. **Configure Backend Environment**
-   - Copy `backend/.env.example` to `backend/.env` and set your MySQL credentials (`DB_USER`, `DB_PASSWORD`, `DB_NAME=skill2earn`) and `JWT_SECRET`.
+   - Copy `backend/.env.example` to `backend/.env` and set your MySQL credentials (`DB_USER`, `DB_PASSWORD`, `DB_NAME=LEARN TO EARN`) and `JWT_SECRET`.
    - Optional: Add `GEMINI_API_KEY` for live Gemini AI recommendations and career chat.
 
 2. **Install Dependencies & Initialize Database**
@@ -44,7 +44,7 @@ Password for all demo accounts: `Demo@123` (or use the **One-Click Judge Demo** 
 - **Unverified Student:** `priya.pending@college.edu`
 - **Local Business:** `cafe@localbusiness.in`
 - **Company / Employer:** `talent@techspark.io`
-- **Admin:** `admin@skill2earn.io`
+- **Admin:** `admin@LEARN TO EARN.io`
 
 ## Production Deployment Notes
 1. Build the frontend (`cd frontend && npm run build`) and serve `frontend/dist` via Nginx, Vercel, or Netlify.

@@ -20,7 +20,7 @@ import AdminPage from './pages/AdminPage';
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
-  if (loading) return <div className="min-h-screen s2e-mesh-bg flex items-center justify-center text-sm text-slate-300">Loading SKILL2EARN...</div>;
+  if (loading) return <div className="min-h-screen s2e-mesh-bg flex items-center justify-center text-sm text-slate-300">Loading LEARN TO EARN...</div>;
   return user ? children : <Navigate to="/login" replace />;
 }
 

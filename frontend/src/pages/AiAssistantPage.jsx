@@ -4,7 +4,7 @@ import { aiApi } from '../api/client';
 
 const QUICK_PROMPTS = [
   'Suggest a learning roadmap for Web Development',
-  'How can I improve my SKILL2EARN portfolio?',
+  'How can I improve my LEARN TO EARN portfolio?',
   'Which paid projects should I apply for first?',
   'Help me prepare for a Frontend Internship interview',
 ];
@@ -15,8 +15,8 @@ export default function AiAssistantPage() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: 'Welcome to your SKILL2EARN AI Career Assistant! Ask me about free courses, skill gaps, paid project proposals, portfolio polish, or internship interviews.',
-      provider: 'SKILL2EARN Assistant',
+      text: 'Welcome to your LEARN TO EARN AI Career Assistant! Ask me about free courses, skill gaps, paid project proposals, portfolio polish, or internship interviews.',
+      provider: 'LEARN TO EARN Assistant',
     },
   ]);
 

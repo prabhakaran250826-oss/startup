@@ -9,7 +9,7 @@ const DEMO_ACCOUNTS = [
   { label: 'Unverified Student (Priya)', email: 'priya.pending@college.edu', badge: 'Pending', color: 'bg-amber-500/20 text-amber-300 border-amber-400/30' },
   { label: 'Local Business (GreenLeaf Cafe)', email: 'cafe@localbusiness.in', badge: 'Business', color: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30' },
   { label: 'Company Employer (TechSpark)', email: 'talent@techspark.io', badge: 'Company', color: 'bg-purple-500/20 text-purple-300 border-purple-400/30' },
-  { label: 'Platform Admin', email: 'admin@skill2earn.io', badge: 'Admin', color: 'bg-slate-700 text-slate-200 border-slate-600' },
+  { label: 'Platform Admin', email: 'admin@LEARN TO EARN.io', badge: 'Admin', color: 'bg-slate-700 text-slate-200 border-slate-600' },
 ];
 
 export default function LoginPage() {
@@ -56,7 +56,7 @@ export default function LoginPage() {
             <Link to="/" className="inline-block mb-6">
               <BrandLogo light showTagline />
             </Link>
-            <h1 className="text-2xl font-extrabold text-white">Sign in to SKILL2EARN</h1>
+            <h1 className="text-2xl font-extrabold text-white">Sign in to LEARN TO EARN</h1>
             <p className="text-sm text-slate-400 mt-1">Access your student, business, company, or admin portal.</p>
 
             {error && (
@@ -91,7 +91,7 @@ export default function LoginPage() {
           </div>
 
           <p className="text-xs text-slate-400 mt-6 text-center">
-            New to SKILL2EARN?{' '}
+            New to LEARN TO EARN?{' '}
             <Link to="/register" className="font-bold text-cyan-400 hover:underline">
               Create an account
             </Link>

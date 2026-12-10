@@ -156,7 +156,7 @@ export default function InternshipsPage() {
         <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
           <form onSubmit={submitApply} className="s2e-card rounded-3xl max-w-lg w-full p-6 space-y-4">
             <h2 className="font-extrabold text-lg text-white">Apply: {applyTarget.title}</h2>
-            <p className="text-xs text-slate-400">Your SKILL2EARN verified portfolio is automatically attached.</p>
+            <p className="text-xs text-slate-400">Your LEARN TO EARN verified portfolio is automatically attached.</p>
             <textarea required rows={3} placeholder="Why are you a great fit?" value={coverNote} onChange={(e) => setCoverNote(e.target.value)} className="w-full p-3 rounded-xl s2e-input text-sm" />
             {applyTarget.selection_method === 'skill_challenge' && (
               <div className="space-y-2">

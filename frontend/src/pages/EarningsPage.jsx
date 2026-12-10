@@ -17,7 +17,7 @@ export default function EarningsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold text-white">{isBusiness ? 'Project Payments' : 'Earnings & Payouts'}</h1>
-        <p className="text-sm text-slate-400">90% goes to the student, 10% supports SKILL2EARN.</p>
+        <p className="text-sm text-slate-400">90% goes to the student, 10% supports LEARN TO EARN.</p>
       </div>
 
       <div className="p-4 rounded-2xl bg-blue-500/15 border border-blue-400/30 text-blue-200 text-xs flex items-center gap-2">

@@ -32,7 +32,7 @@ const JOURNEY = [
 const FAQS = [
   {
     q: 'How do practical skill tests work?',
-    a: 'Instead of simple multiple-choice quizzes, SKILL2EARN evaluates real projects you build—such as a responsive portfolio website or Python CSV tool. Submit your GitHub repo, live URL, or ZIP file for verification.',
+    a: 'Instead of simple multiple-choice quizzes, LEARN TO EARN evaluates real projects you build—such as a responsive portfolio website or Python CSV tool. Submit your GitHub repo, live URL, or ZIP file for verification.',
   },
   {
     q: 'How does the 90% / 10% payment model work?',
@@ -95,7 +95,7 @@ export default function HomePage() {
               Earn Opportunities.
             </h1>
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-              SKILL2EARN helps college students learn through hands-on tasks, prove skills with real project assessments,
+              LEARN TO EARN helps college students learn through hands-on tasks, prove skills with real project assessments,
               earn 90% payouts on local business projects, and unlock paid internships & company competitions.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -116,7 +116,7 @@ export default function HomePage() {
             <div className="s2e-card s2e-3d rounded-3xl p-6 space-y-4 border-cyan-500/25">
               <div className="flex items-center justify-between border-b border-slate-800 pb-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-400">SKILL2EARN SaaS Engine</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-400">LEARN TO EARN SaaS Engine</p>
                   <h2 className="font-extrabold text-lg text-white">Verified Talent Pipeline</h2>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
@@ -156,7 +156,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <p className="text-xs font-bold uppercase tracking-widest text-cyan-400">Your Journey</p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">How SKILL2EARN Works</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">How LEARN TO EARN Works</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {JOURNEY.map(([num, title, sub]) => (
@@ -251,7 +251,7 @@ export default function HomePage() {
       <section id="contact" className="py-16 border-t border-slate-800/80">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-extrabold text-white">Contact SKILL2EARN</h2>
+            <h2 className="text-3xl font-extrabold text-white">Contact LEARN TO EARN</h2>
             <p className="text-sm text-slate-400 mt-1">Partner colleges, local businesses, and hiring teams — reach out anytime.</p>
           </div>
           {sent ? (
@@ -277,7 +277,7 @@ export default function HomePage() {
       <footer className="border-t border-slate-800/80 bg-[#050814] py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <BrandLogo light showTagline />
-          <p className="text-xs text-slate-400">© {new Date().getFullYear()} SKILL2EARN. Learn Skills. Build Proof. Earn Opportunities.</p>
+          <p className="text-xs text-slate-400">© {new Date().getFullYear()} LEARN TO EARN. Learn Skills. Build Proof. Earn Opportunities.</p>
         </div>
       </footer>
     </div>

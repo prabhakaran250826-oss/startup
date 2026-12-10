@@ -14,7 +14,7 @@ export const env = {
     port: Number(process.env.DB_PORT || 3306),
     user: need('DB_USER'),
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'skill2earn',
+    database: process.env.DB_NAME || 'LEARN TO EARN',
   },
   jwtSecret: need('JWT_SECRET'),
   jwtExpires: process.env.JWT_EXPIRES_IN || '7d',

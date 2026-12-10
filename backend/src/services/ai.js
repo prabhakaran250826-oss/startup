@@ -8,7 +8,7 @@ export async function recommendCoursesAi({ interests = [], skills = [], goal = '
   if (env.geminiKey && !env.geminiKey.startsWith('replace_with')) {
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.aiModel}:generateContent?key=${env.geminiKey}`;
-      const prompt = `You are the SKILL2EARN AI Advisor. Given student interests: ${interests.join(', ')}, current skills: ${skills.join(', ')}, career goal: "${goal}", and available courses: ${JSON.stringify(courses.map((c) => ({ id: c.id, title: c.title, category: c.category, difficulty: c.difficulty })))}. Return JSON only: { "roadmap": ["step 1", "step 2", "step 3"], "recommendedIds": [id1, id2, id3], "reasoning": "short explanation" }.`;
+      const prompt = `You are the LEARN TO EARN AI Advisor. Given student interests: ${interests.join(', ')}, current skills: ${skills.join(', ')}, career goal: "${goal}", and available courses: ${JSON.stringify(courses.map((c) => ({ id: c.id, title: c.title, category: c.category, difficulty: c.difficulty })))}. Return JSON only: { "roadmap": ["step 1", "step 2", "step 3"], "recommendedIds": [id1, id2, id3], "reasoning": "short explanation" }.`;
       const resp = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -41,7 +41,7 @@ export async function recommendCoursesAi({ interests = [], skills = [], goal = '
 
   return {
     isDemoAi: true,
-    provider: 'SKILL2EARN Demo AI Recommender',
+    provider: 'LEARN TO EARN Demo AI Recommender',
     recommendedIds: picks.map((p) => p.id),
     reasoning: `Based on your goal (${goal || 'building job-ready skills'}) and interests (${interests.join(', ') || 'tech & freelance projects'}), starting with ${picks[0]?.title || 'foundational courses'} will prepare you for verified skill badges and paid projects.`,
     roadmap: [
@@ -56,7 +56,7 @@ export async function careerAssistantReply({ message, studentContext }) {
   if (env.geminiKey && !env.geminiKey.startsWith('replace_with')) {
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.aiModel}:generateContent?key=${env.geminiKey}`;
-      const prompt = `You are the SKILL2EARN AI Career Assistant. Student profile: ${JSON.stringify(studentContext)}. Keep answers practical, encouraging, and concise (under 140 words). User question: ${message}`;
+      const prompt = `You are the LEARN TO EARN AI Career Assistant. Student profile: ${JSON.stringify(studentContext)}. Keep answers practical, encouraging, and concise (under 140 words). User question: ${message}`;
       const resp = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -77,14 +77,14 @@ export async function careerAssistantReply({ message, studentContext }) {
   let reply = `Hi ${studentContext.name}! You currently have ${studentContext.completedProjects || 0} completed project(s) and verified badge(s): ${badges}. Focus on completing one free course, passing its skill test, and applying to a small-budget local business project first to build momentum.`;
 
   if (q.includes('portfolio')) {
-    reply = `To strengthen your SKILL2EARN portfolio: 1) Earn at least 2 verified skill badges in Skill Tests. 2) Complete a real paid project and request a client review. 3) Keep your bio focused on measurable outcomes (e.g., "Built mobile menu page in 4 days").`;
+    reply = `To strengthen your LEARN TO EARN portfolio: 1) Earn at least 2 verified skill badges in Skill Tests. 2) Complete a real paid project and request a client review. 3) Keep your bio focused on measurable outcomes (e.g., "Built mobile menu page in 4 days").`;
   } else if (q.includes('internship') || q.includes('interview')) {
-    reply = `Employers on SKILL2EARN shortlist candidates via Portfolio-Based or Skill-Challenge selection. Highlight your verified badges (${badges}) and walk interviewers through the problem, your solution, and client feedback from your completed projects.`;
+    reply = `Employers on LEARN TO EARN shortlist candidates via Portfolio-Based or Skill-Challenge selection. Highlight your verified badges (${badges}) and walk interviewers through the problem, your solution, and client feedback from your completed projects.`;
   } else if (q.includes('project') || q.includes('earn')) {
     reply = `Paid projects require student verification and a matching verified skill badge. Remember the 90/10 model: you keep 90% of the budget while 10% supports the platform. Start with ₹1,000–₹2,500 tasks to build 5-star reviews quickly.`;
   } else if (q.includes('course') || q.includes('learn') || q.includes('roadmap')) {
     reply = `Recommended roadmap: Pick 1 core track (Web Development, Python, or Design) in Learn Skills → finish all lessons → pass the Verification Test → apply for matching local business tasks.`;
   }
 
-  return { reply, isDemoAi: true, provider: 'SKILL2EARN Demo AI Assistant' };
+  return { reply, isDemoAi: true, provider: 'LEARN TO EARN Demo AI Assistant' };
 }

@@ -10,4 +10,4 @@ try {
 console.log(env.geminiKey && !env.geminiKey.startsWith('replace_with')
   ? `Gemini AI ready (${env.aiModel}).`
   : 'AI running in Demo mode (add GEMINI_API_KEY in backend/.env for live Gemini AI).');
-app.listen(env.port, () => console.log(`SKILL2EARN API running on http://localhost:${env.port}`));
+app.listen(env.port, () => console.log(`LEARN TO EARN API running on http://localhost:${env.port}`));
